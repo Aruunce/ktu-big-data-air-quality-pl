@@ -1,0 +1,5 @@
+# Žali atsisiuntimai (~55 MB) - švieslentei nereikalingi, atkuriami 01_atsisiuntimas.py
+data/pl_20*.csv
+data/pl_latest.csv
+data/pl_raw.csv
+__pycache__/
