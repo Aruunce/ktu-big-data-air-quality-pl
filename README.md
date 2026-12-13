@@ -8,7 +8,7 @@ Iššūkis parengtas Erasmus+ projekto [ASSISTANT](https://www.assistant-erasmus
 
 **Komanda PL:** Lukas Navickas, Benas Navikas, Vaiva Šarauskytė, Arūnas Skrudupis
 
-**Švieslentė:** _nuoroda bus įrašyta po paskelbimo Streamlit Cloud_
+**Švieslentė:** https://air-quality-poland.streamlit.app
 
 ---
 

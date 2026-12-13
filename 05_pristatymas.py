@@ -15,7 +15,7 @@ ROOT = Path(__file__).parent
 TEMPLATE = ROOT.parent / "ASSIST_Big_Data_Team_RO_(slides).pptx"
 OUT = ROOT.parent / "ASSIST_Big_Data_Team_PL_(slides).pptx"
 G = ROOT / "grafikai"
-LINK = "https://<jusu-programa>.streamlit.app"   # TODO: įrašyti po įkėlimo į Streamlit Cloud
+LINK = "https://air-quality-poland.streamlit.app"
 TEAM = "Lukas Navickas, Benas Navikas, Vaiva Šarauskytė, Arūnas Skrudupis"
 
 NAVY, BLUE, RED, DARK = RGBColor(0x1A, 0x32, 0x60), RGBColor(0x45, 0x90, 0xB8), RGBColor(0xC0, 0x39, 0x2B), RGBColor(0x26, 0x26, 0x26)
@@ -186,7 +186,12 @@ notes(s_data, "Duomenis atsisiunčiame taip pat kaip kurso 3 temoje - lygiagreč
               "Pabrėžti duomenų kokybės ribotumus.")
 
 # ---------- 5. Sprendimas ----------
-s_sol.shapes.title.text = f"Presenting solution: {LINK}"
+s_sol.shapes.title.text = "Presenting solution: "
+link_run = s_sol.shapes.title.text_frame.paragraphs[0].add_run()
+link_run.text = LINK
+link_run.hyperlink.address = LINK
+for r in s_sol.shapes.title.text_frame.paragraphs[0].runs:
+    r.font.name = FONT
 for sh in list(s_sol.shapes):
     if sh.shape_type == 13:  # paveikslėlis
         sh._element.getparent().remove(sh._element)
