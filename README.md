@@ -27,6 +27,8 @@ streamlit run app.py
 
 ## Įkėlimas į Streamlit Community Cloud (nuoroda pristatymui)
 
+Išsamesnė instrukcija žingsnis po žingsnio – [INSTRUKCIJA.md](INSTRUKCIJA.md).
+
 1. Sukurkite viešą GitHub repozitoriją ir įkelkite šio aplanko (`sprendimas/`) turinį
    (`.gitignore` neleis įkelti ~55 MB žalių failų; reikalingi tik `data/pl_daily.csv`, `forecast.csv`, `backtest_*.csv`).
 2. https://share.streamlit.io → *Create app* → pasirinkite repozitoriją, *Main file path*: `app.py`.
