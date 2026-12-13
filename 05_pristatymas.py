@@ -143,17 +143,14 @@ notes(s_rq2, "Toliau - kodėl (orai), ar situacija gerėja ir ar galime prognozu
 s_data = prs.slides.add_slide(L_TITLE_ONLY)
 s_data.shapes.title.text = "Duomenys ir metodika: nuo 37 CSV iki API"
 textbox(s_data, 450000, TOP, 6500000, BOTTOM - TOP, [
-    ("Šaltinis: WAQI / aqicn.org duomenų platforma", "h"),
-    ("37 ketvirčių / pusmečių CSV failai (2015–2026), kiekviename – viso pasaulio miestai (25–95 MB).", ""),
-    ("Big Data: lygiagretus atsisiuntimas srautu + filtravimas → 475 tūkst. PL eilučių, 14 miestų, "
-     "6 teršalai + 5 orų kintamieji.", ""),
-    ("API skaičiavimas", "h"),
-    ("WAQI reikšmės – dienos medianos, jau US EPA AQI sub-indeksai, todėl "
-     "API = MAX(PM10, PM2.5, NO₂, O₃, SO₂, CO). Skalė: ≤ 50 gera, 51–100 vidutinė, > 100 nesveika jautriems.", ""),
-    ("Veracity: duomenų spragos", "h"),
-    ("2015–2018 m. archyve tik sausis–birželis → sezonų analizei naudojami pilni 2019–2026 m.", ""),
-    ("Rybnik, Zabrze, Kielce, Płock beveik neturi PM2.5 matavimų → jų API sistemingai per mažas.", "b"),
-], size=14)
+    ("Duomenys", "h"),
+    ("WAQI / aqicn.org: 37 CSV failai (2015–2026), viso pasaulio miestai.", ""),
+    ("Lygiagretus atsisiuntimas + filtravimas → 475 tūkst. PL eilučių, 14 miestų.", ""),
+    ("API", "h"),
+    ("API = MAX(PM10, PM2.5, NO₂, O₃, SO₂, CO); reikšmės jau AQI sub-indeksai (≤ 50 gera, > 100 nesveika).", ""),
+    ("Duomenų spragos (veracity)", "h"),
+    ("2015–2018 m. tik I pusmetis; 4 miestai beveik be PM2.5 → jų API per mažas.", "b"),
+], size=16)
 steps = [("1. Atsisiuntimas", "37 CSV lygiagrečiai, tik PL eilutės"),
          ("2. Paruošimas", "pivot, API, dominuojantis teršalas, AQI kategorija"),
          ("3. Analizė ir prognozė", "statistikos, Prophet, backtesting"),
@@ -183,7 +180,10 @@ for i, (h, t) in enumerate(steps):
         a.line.fill.background()
 notes(s_data, "Duomenis atsisiunčiame taip pat kaip kurso 3 temoje - lygiagrečiai. Kadangi failai viso pasaulio, "
               "filtruojame srautu ir laikome tik Lenkiją. Svarbu: reikšmės jau AQI sub-indeksai, todėl API yra jų maksimumas. "
-              "Pabrėžti duomenų kokybės ribotumus.")
+              "Failai 25-95 MB, iš viso 6 teršalai + 5 orų kintamieji; reikšmės - dienos medianos. "
+              "AQI skalė: ≤ 50 gera, 51-100 vidutinė, > 100 nesveika jautriems. Pabrėžti duomenų kokybės ribotumus: "
+              "2015-2018 m. archyve tik sausis-birželis, todėl sezonams naudojami pilni 2019-2026 m.; "
+              "Rybnik, Zabrze, Kielce, Płock beveik neturi PM2.5 matavimų.")
 
 # ---------- 5. Sprendimas ----------
 s_sol.shapes.title.text = "Presenting solution: "
@@ -259,12 +259,12 @@ p1 = s_fc.shapes.add_picture(str(G / "g7_prognoze.png"), 350000, TOP + 50000, wi
 p2 = s_fc.shapes.add_picture(str(G / "g8_backtest.png"), 6550000, TOP + 50000, width=5300000)
 y = max(p1.top + p1.height, p2.top + p2.height) + 80000
 textbox(s_fc, 450000, y, SW - 900000, BOTTOM + 300000 - y, [
-    ("Prophet (log API) = trendas + metinis ir savaitinis sezoniškumas + temperatūra, drėgmė, vėjas, slėgis. "
-     "Backtesting: 8 savaitės × 14 miestų (781 prognozė).", ""),
-    ("Prophet 24 % tikslesnis už naivų modelį (MAE 15,5 vs 20,3). Ex-post (tikri orai) – geriausias (14,2), "
-     "ex-ante ≈ vienmatis → orai padeda tik turint gerą orų prognozę.", "b"),
-], size=13)
-notes(s_fc, "Kraków prognozė gruodžio 10-16 d.: API 72-84 (vidutinė kategorija). Ex-ante - realistinis scenarijus, "
+    ("Prophet 24 % tikslesnis už naivų modelį (MAE 15,5 vs 20,3); su tikrais orais (ex-post) – dar tiksliau (14,2).", "b"),
+], size=15)
+notes(s_fc, "Modelis: Prophet su log(API) = trendas + metinis ir savaitinis sezoniškumas + temperatūra, drėgmė, vėjas, "
+            "slėgis. Backtesting: 8 savaitės × 14 miestų (781 prognozė). Ex-ante (orai prognozuoti modeliu) MAE 15,5 - "
+            "kaip vienmačio, todėl orai padeda tik turint gerą orų prognozę. "
+            "Kraków prognozė gruodžio 10-16 d.: API 72-84 (vidutinė kategorija). Ex-ante - realistinis scenarijus, "
             "nes ateities orų nežinome ir juos prognozuojame atskirais modeliais. Ribotumas: Prophet nefiksuoja "
             "trumpalaikės inercijos; kitas žingsnis - naudoti meteorologinę orų prognozę.")
 
